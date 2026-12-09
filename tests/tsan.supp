@@ -1,0 +1,5 @@
+# DPDK's rte_ring (x86 "generic" build, not RTE_USE_C11_MEM_MODEL) orders
+# memory with volatile accesses and compiler barriers, which ThreadSanitizer
+# cannot model. Correct on x86, but reported as races; suppress only these.
+race:__rte_ring_*
+race:rte_ring_*
